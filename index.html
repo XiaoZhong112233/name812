@@ -36,6 +36,191 @@
   --ok:#6bdaa4;--no:#ff8f89;--ok-soft:rgba(107,218,164,.30);--no-soft:rgba(255,143,137,.30);
   --xmas-red:#e9807a;--xmas-red-soft:rgba(233,128,122,.32);
 }
+/* ===== 画面风格：Aero（玻璃拟态） ===== */
+body[data-skin="aero"]{
+  --bg:#dbeaf7;--light:#ffffff;--dark:#a2bed7;--ink:#2c5878;--ink-soft:#6e93ae;
+  --out:0 10px 30px rgba(46,96,140,.26), inset 0 1px 0 rgba(255,255,255,.9);
+  --out-lg:0 18px 44px rgba(46,96,140,.30), inset 0 1px 0 rgba(255,255,255,.95);
+  --out-hover:0 14px 34px rgba(46,96,140,.34), inset 0 1px 0 rgba(255,255,255,.95);
+  --in:inset 0 3px 10px rgba(46,96,140,.26), inset 0 -1px 0 rgba(255,255,255,.85);
+  --in-lg:inset 0 5px 16px rgba(46,96,140,.28), inset 0 -1px 0 rgba(255,255,255,.85);
+  --in-deep:inset 0 5px 16px rgba(46,96,140,.36);
+  --ok:#1f9d70;--no:#e05a5a;--ok-soft:rgba(31,157,112,.30);--no-soft:rgba(224,90,90,.30);
+  --xmas-red:#e45757;--xmas-red-soft:rgba(228,87,87,.35);
+  --glass:rgba(255,255,255,.58);
+  background:linear-gradient(140deg,#9fc9ea 0%,#d9eefc 40%,#b9d9f2 70%,#8fbfe6 100%);
+  background-attachment:fixed;
+}
+body[data-skin="aero"] .card,body[data-skin="aero"] .menu-card,
+body[data-skin="aero"] .btn,body[data-skin="aero"] .frame,
+body[data-skin="aero"] .toast,body[data-skin="aero"] .answer,
+body[data-skin="aero"] .kkey,body[data-skin="aero"] .kp-display,
+body[data-skin="aero"] .keypad,body[data-skin="aero"] .xmas-star,
+body[data-skin="aero"] .mode-box,body[data-skin="aero"] .start-btn,
+body[data-skin="aero"] .settings-btn,body[data-skin="aero"] .modal-card,
+body[data-skin="aero"] .skin-opt,body[data-skin="aero"] .toggle,
+body[data-skin="aero"] .mode-opt,body[data-skin="aero"] .diff-opt,
+body[data-skin="aero"] .over-btn,body[data-skin="aero"] .hud{
+  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.75);
+}
+body[data-skin="aero"] .card,body[data-skin="aero"] .menu-card{position:relative}
+body[data-skin="aero"] .card::before,body[data-skin="aero"] .menu-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);
+}
+body[data-skin="aero"] .xmas-snow i{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.95),0 0 20px #9fd4ff;opacity:.9}
+body[data-skin="aero"] .xmas-snow .flake{color:#bfe6ff;opacity:.4;filter:drop-shadow(0 0 6px #9fd4ff)}
+body[data-skin="aero"] .xmas-star svg{stroke:#e45757;filter:drop-shadow(0 0 5px rgba(228,87,87,.55))}
+/* ===== 画面风格：萌趣卡通 ===== */
+body[data-skin="cute"]{
+  --bg:#fff1e0;--light:#fffdf8;--dark:#e7c6a4;--ink:#7a4f38;--ink-soft:#b2866a;
+  --out:0 6px 0 var(--dark), 0 10px 16px rgba(122,79,56,.18);
+  --out-lg:0 9px 0 var(--dark), 0 16px 24px rgba(122,79,56,.20);
+  --out-hover:0 8px 0 var(--dark), 0 13px 20px rgba(122,79,56,.20);
+  --in:inset 0 4px 0 rgba(122,79,56,.18), inset 0 -2px 0 rgba(255,255,255,.9);
+  --in-lg:inset 0 6px 0 rgba(122,79,56,.20);
+  --in-deep:inset 0 6px 0 rgba(122,79,56,.30);
+  --ok:#3aa675;--no:#ef6b6b;--ok-soft:rgba(58,166,117,.35);--no-soft:rgba(239,107,107,.35);
+  --xmas-red:#ef5350;--xmas-red-soft:rgba(239,83,80,.35);
+  background:radial-gradient(circle at 20% 8%,#fff8ed,#ffe9d2 60%,#ffdcc4);
+  background-attachment:fixed;
+  font-family:"Yuanti SC","幼圆","PingFang SC","Microsoft YaHei",sans-serif;
+}
+body[data-skin="cute"] .card,body[data-skin="cute"] .menu-card,
+body[data-skin="cute"] .btn,body[data-skin="cute"] .frame,
+body[data-skin="cute"] .toast,body[data-skin="cute"] .answer,
+body[data-skin="cute"] .kkey,body[data-skin="cute"] .kp-display,
+body[data-skin="cute"] .keypad,body[data-skin="cute"] .xmas-star,
+body[data-skin="cute"] .mode-box,body[data-skin="cute"] .start-btn,
+body[data-skin="cute"] .settings-btn,body[data-skin="cute"] .modal-card,
+body[data-skin="cute"] .skin-opt,body[data-skin="cute"] .toggle,
+body[data-skin="cute"] .mode-opt,body[data-skin="cute"] .diff-opt,
+body[data-skin="cute"] .over-btn,body[data-skin="cute"] .hud{border:3px solid var(--dark)}
+body[data-skin="cute"] .card,body[data-skin="cute"] .menu-card{background:#fffdf8;border-radius:38px}
+body[data-skin="cute"] .start-btn{border-radius:30px}
+body[data-skin="cute"] .xmas-snow i{background:#fff;box-shadow:0 0 0 2px #ffd2d2,0 2px 5px rgba(239,83,80,.25)}
+body[data-skin="cute"] .xmas-snow .flake{color:#ef5350;opacity:.28}
+body[data-skin="cute"] .xmas-corner{color:#3aa675;opacity:.9}
+body[data-skin="cute"] .xmas-corner circle{fill:#ef5350}
+body[data-skin="cute"] .xmas-star{background:#fff6f6}
+body[data-skin="cute"] .xmas-star svg{stroke:#ef5350;stroke-width:2.4}
+/* ===== 节日主题开关 ===== */
+body[data-festive="off"] .xmas-snow,
+body[data-festive="off"] .xmas-corner,
+body[data-festive="off"] .xmas-star{display:none!important}
+/* ===== 主界面 / 设置面板 ===== */
+.screen{width:100%;display:flex;align-items:center;justify-content:center}
+.screen.hidden{display:none!important}
+/* 游戏内左上角退出按钮（固定定位，不影响界面布局） */
+.btn.exit-btn{
+  position:fixed;top:20px;left:20px;z-index:90;
+  width:50px;height:50px;
+}
+.btn.exit-btn svg{width:23px;height:23px}
+@media (max-width:420px){.btn.exit-btn{top:14px;left:14px;width:46px;height:46px}}
+.menu-card{gap:24px}
+.menu-title{margin:0;text-align:center;font-size:30px;font-weight:800;letter-spacing:3px;color:var(--ink)}
+/* 开始游戏：新拟物大按钮，按下内凹 */
+.start-btn{
+  width:100%;min-height:230px;border:0;border-radius:26px;cursor:pointer;
+  background:var(--bg);box-shadow:var(--in-lg);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  font:800 26px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:4px;-webkit-tap-highlight-color:transparent;
+  transition:box-shadow .2s ease,transform .12s ease;
+}
+.start-btn .play{width:76px;height:76px;border-radius:50%;background:var(--bg);box-shadow:var(--out);display:flex;align-items:center;justify-content:center}
+.start-btn .play svg{width:36px;height:36px;fill:var(--ok);margin-left:4px}
+.start-btn:hover{transform:translateY(-3px);box-shadow:var(--out-lg)}
+.start-btn:active,.start-btn.is-pressed{transform:none;box-shadow:var(--in-deep)}
+/* 模式框：显示游戏模式 + 该模式最高成绩 */
+.mode-box{
+  width:100%;min-height:70px;padding:10px 16px;border-radius:29px;background:var(--bg);box-shadow:var(--in);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:16px;font-weight:700;color:var(--ink);letter-spacing:1px;
+}
+.mode-line{display:flex;align-items:center;gap:3px;line-height:1.2}
+.mode-line b{color:var(--ok);font-weight:800}
+.mode-diff{font-size:13px;font-weight:700;color:var(--ink-soft);margin-left:3px}
+.mode-best{font-size:13px;font-weight:600;color:var(--ink-soft);letter-spacing:.5px;line-height:1.2}
+.mode-best b{color:var(--ink);font-weight:800}
+/* 主界面底部：模式选择 + 设置 */
+.menu-actions{display:flex;align-items:center;justify-content:center;gap:20px;width:100%}
+/* 游戏内 HUD（计时 / 答对 / 生命），仅挑战与极限模式显示 */
+.hud{
+  display:none;align-items:center;justify-content:center;gap:16px;
+  min-height:44px;padding:0 18px;border-radius:22px;background:var(--bg);box-shadow:var(--in);
+  font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.5px;white-space:nowrap;
+}
+.hud.show{display:flex}
+.hud-item{display:flex;align-items:center;gap:5px;line-height:1}
+.hud-item svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hud-item b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.hud-time{min-width:52px}
+.hud-time.warn{color:var(--no);animation:hudPulse .6s ease-in-out infinite}
+.hud-score{color:var(--ok)}
+.hud-life{color:var(--no)}
+@keyframes hudPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;background:rgba(30,38,52,.42);padding:20px}
+.modal.show{display:flex}
+.modal-card{
+  width:min(100%,380px);border-radius:30px;background:var(--bg);box-shadow:var(--out-lg);
+  padding:26px;position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.modal-card h2{margin:0;font-size:24px;color:var(--ink);letter-spacing:2px}
+.modal-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--bg);box-shadow:var(--out);color:var(--ink-soft);font-size:22px;cursor:pointer;line-height:1}
+.set-label{font-size:15px;font-weight:700;color:var(--ink-soft);letter-spacing:1px;align-self:flex-start}
+.skin-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.skin-opt{
+  width:100%;height:52px;border-radius:26px;border:0;background:var(--bg);box-shadow:var(--out);
+  color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;letter-spacing:1px;
+  transition:box-shadow .18s ease,color .18s ease;
+}
+.skin-opt[aria-pressed="true"]{box-shadow:var(--in);color:var(--ok)}
+.set-row{width:100%;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;color:var(--ink);padding:4px 8px}
+.toggle{width:66px;height:36px;border-radius:18px;border:0;background:var(--bg);box-shadow:var(--in);cursor:pointer;position:relative;padding:0;transition:box-shadow .2s ease}
+.toggle i{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:var(--bg);box-shadow:var(--out);transition:left .2s ease,background .2s ease}
+.toggle[aria-checked="true"] i{left:34px;background:var(--ok)}
+/* 模式选择面板 */
+.mode-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.mode-opt{
+  width:100%;padding:9px 16px;border:0;border-radius:22px;background:var(--bg);box-shadow:var(--out);
+  color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:box-shadow .18s ease,color .18s ease;letter-spacing:1px;
+}
+.mode-opt b{font-size:17px;font-weight:800}
+.mode-opt span{font-size:12px;font-weight:500;color:var(--ink-soft);letter-spacing:.3px}
+.mode-opt[aria-pressed="true"]{box-shadow:var(--in);color:var(--ok)}
+.diff-row{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px}
+.diff-row.hidden{display:none}
+.diff-list{display:flex;gap:10px;width:100%}
+.diff-opt{
+  flex:1;height:44px;border:0;border-radius:22px;background:var(--bg);box-shadow:var(--out);
+  color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;letter-spacing:1px;
+  transition:box-shadow .16s ease,color .16s ease;
+}
+.diff-opt[aria-pressed="true"]{box-shadow:var(--in);color:var(--ok)}
+.diff-info{font-size:12px;font-weight:600;color:var(--ink-soft);letter-spacing:.5px}
+/* 结算面板 */
+.over-card{gap:14px}
+.over-score{display:flex;align-items:baseline;gap:6px;color:var(--ok);line-height:1}
+.over-score b{font-size:68px;font-weight:800;font-variant-numeric:tabular-nums}
+.over-score span{font-size:18px;font-weight:700;color:var(--ink-soft)}
+.over-best{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.new-record{
+  padding:2px 9px;border-radius:10px;background:var(--bg);box-shadow:var(--out);
+  color:var(--xmas-red);font-size:12px;font-weight:800;letter-spacing:1px;
+}
+.new-record.hidden{display:none}
+.over-actions{display:flex;gap:12px;width:100%;margin-top:4px}
+.over-btn{
+  flex:1;height:52px;border:0;border-radius:26px;background:var(--bg);box-shadow:var(--out);
+  color:var(--ink);font-size:16px;font-weight:700;letter-spacing:1px;cursor:pointer;
+  transition:box-shadow .16s ease,transform .1s ease,filter .1s ease;
+}
+.over-btn:active,.over-btn.is-pressed{transform:translateY(2px);box-shadow:var(--in)}
+.over-btn.primary{color:var(--ok);font-weight:800}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -163,6 +348,43 @@ body{
 .toast.no.show .say{animation:textShake .45s ease}
 @keyframes textPop{0%{opacity:0;transform:scale(.65)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes textShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* 数字键盘：独立浮层，位于卡片上方；卡片布局完全不改动 */
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.kb-toggle{width:56px;height:56px;z-index:70}
+.kb-toggle svg{width:24px;height:24px}
+.kb-toggle.active{box-shadow:var(--in);color:var(--ok)}
+.kb-toggle.is-pressed{transform:scale(.93);box-shadow:var(--in);transition:none}
+.keypad{
+  position:fixed;top:clamp(190px,34vh,400px);left:50%;z-index:80;
+  width:min(360px,calc(100vw - 24px));
+  background:var(--bg);border-radius:26px;box-shadow:var(--out-lg);
+  padding:14px 16px;
+  transform:translateX(-50%) translateY(-10px) scale(.96);
+  opacity:0;pointer-events:none;
+  transition:opacity .16s ease, transform .16s ease;
+}
+.keypad.show{transform:translateX(-50%) translateY(0) scale(1);opacity:1;pointer-events:auto}
+.kp-display{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  height:44px;max-width:330px;margin:0 auto 12px;padding:0 16px;border-radius:22px;
+  background:var(--bg);box-shadow:var(--in);overflow:hidden;white-space:nowrap;
+}
+.kp-num{font:700 24px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:4px;color:var(--ink);min-width:40px;text-align:right}
+.kp-name{font-size:14px;color:var(--ink-soft);max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.kp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:330px;margin:0 auto}
+.kkey{
+  height:54px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;
+  font:600 24px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:var(--out);display:flex;align-items:center;justify-content:center;user-select:none;
+  -webkit-tap-highlight-color:transparent;transition:box-shadow .09s ease, transform .09s ease;
+}
+.kkey:active,.kkey.is-pressed{box-shadow:var(--in);transform:scale(.94)}
+.kkey.fn{font-size:22px;color:var(--ink-soft)}
+.kkey.ok{color:var(--ok)}
+.kkey.ok svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* 手机端：删除输入框，键盘按钮移到原输入区（重置与检查之间），键盘浮层仍独立显示 */
+body.touch .answer{display:none}
+body.touch .kb-toggle{width:58px;height:58px}
 /* 答错跳脸：全屏图片放大后渐隐 */
 .jumpscare{
   position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;
@@ -236,6 +458,20 @@ body{
 </style>
 </head>
 <body>
+<script>
+(function(){
+  try {
+    var s = localStorage.getItem('guess_skin') || 'classic';
+    if (['classic','aero','cute'].indexOf(s) < 0) s = 'classic';
+    var f = localStorage.getItem('guess_festive');
+    document.body.setAttribute('data-skin', s);
+    document.body.setAttribute('data-festive', f === 'off' ? 'off' : 'on');
+  } catch (e) {
+    document.body.setAttribute('data-skin', 'classic');
+    document.body.setAttribute('data-festive', 'on');
+  }
+})();
+</script>
 <div class="xmas-snow" aria-hidden="true">
   <svg class="flake f1" viewBox="0 0 100 100"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M42 14l8-8 8 8M42 86l8 8 8-8M18 21l-2-11 11 3M82 79l2 11-11-3M18 79l-11-2 3-11M82 21l11 2-3 11"/></svg>
   <svg class="flake f2" viewBox="0 0 100 100"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M42 14l8-8 8 8M42 86l8 8 8-8M18 21l-2-11 11 3M82 79l2 11-11-3M18 79l-11-2 3-11M82 21l11 2-3 11"/></svg>
@@ -256,6 +492,39 @@ body{
   <i style="--x:97%;--s:5px;--t:22s;--d:-15s;--drift:-24px;--o:.5"></i>
   <i style="--x:35%;--s:6px;--t:23s;--d:-17s;--drift:14px;--o:.5"></i>
 </div>
+<section class="screen" id="menu">
+  <main class="card menu-card">
+    <div class="xmas-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></div>
+    <div class="xmas-corner tl" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 86C38 70 58 48 80 18"/><path d="M36 66C24 63 20 49 29 41C39 37 49 45 47 55C45 63 40 67 36 66Z"/><path d="M56 46C44 43 40 29 50 21C60 17 70 25 68 35C66 43 60 47 56 46Z"/><path d="M70 30C82 29 88 19 84 11C76 7 68 13 68 21C68 26 69 29 70 30Z"/></g><circle cx="24" cy="84" r="5" fill="var(--xmas-red)" opacity=".85"/><circle cx="35" cy="89" r="4.4" fill="var(--xmas-red)" opacity=".85"/><circle cx="19" cy="94" r="4" fill="var(--xmas-red)" opacity=".85"/></svg>
+    </div>
+    <div class="xmas-corner br" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 86C38 70 58 48 80 18"/><path d="M36 66C24 63 20 49 29 41C39 37 49 45 47 55C45 63 40 67 36 66Z"/><path d="M56 46C44 43 40 29 50 21C60 17 70 25 68 35C66 43 60 47 56 46Z"/><path d="M70 30C82 29 88 19 84 11C76 7 68 13 68 21C68 26 69 29 70 30Z"/></g><circle cx="24" cy="84" r="5" fill="var(--xmas-red)" opacity=".85"/><circle cx="35" cy="89" r="4.4" fill="var(--xmas-red)" opacity=".85"/><circle cx="19" cy="94" r="4" fill="var(--xmas-red)" opacity=".85"/></svg>
+    </div>
+    <h1 class="menu-title">看图猜号数</h1>
+    <button class="start-btn" id="startBtn" type="button">
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span>开始游戏</span>
+    </button>
+    <div class="mode-box" id="modeBox">
+      <span class="mode-line">游戏模式：<b id="modeName">无尽模式</b><span class="mode-diff" id="modeDiff"></span></span>
+      <span class="mode-best">最高成绩：<b id="modeBest">暂无</b></span>
+    </div>
+    <div class="menu-actions">
+      <button class="btn mode-btn" id="modeBtn" type="button" title="游戏模式" aria-label="选择游戏模式">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 7.5h9.2a4.9 4.9 0 0 1 4.8 4c.6 3.4-.5 6-2.4 6-1.1 0-2-.7-2.9-1.9l-.6-.9H8.5l-.6.9c-.9 1.2-1.8 1.9-2.9 1.9-1.9 0-3-2.6-2.4-6a4.9 4.9 0 0 1 4.8-4z"/><path d="M8 10.4v3.2M6.4 12h3.2"/><circle cx="15.6" cy="11" r=".7" fill="currentColor"/><circle cx="17.6" cy="13" r=".7" fill="currentColor"/></svg>
+      </button>
+      <button class="btn settings-btn" id="settingsBtn" type="button" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.96 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.96a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.04 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.6.7 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg>
+      </button>
+    </div>
+  </main>
+</section>
+<section class="screen hidden" id="game">
+<button class="btn exit-btn" id="exitBtn" type="button" title="退出游戏" aria-label="退出游戏，返回主界面">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="M11 16l4-4-4-4"/><path d="M15 12H8"/></svg>
+</button>
+<div class="stage">
 <main class="card" id="card">
   <div class="xmas-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></div>
   <div class="xmas-corner tl" aria-hidden="true">
@@ -284,6 +553,20 @@ body{
       <circle cx="19" cy="94" r="4" fill="var(--xmas-red)" opacity=".85"/>
     </svg>
   </div>
+  <div class="hud" id="hud" aria-hidden="true">
+    <span class="hud-item hud-time" id="hudTimeBox">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></svg>
+      <b id="hudTime">60</b><span>s</span>
+    </span>
+    <span class="hud-item hud-score">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+      <b id="hudScore">0</b>
+    </span>
+    <span class="hud-item hud-life">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7 3c0 4.9-7 9.3-7 9.3z"/></svg>
+      <b id="hudLife">3</b>
+    </span>
+  </div>
   <div class="frame" id="frame">
     <img id="photo" alt="" draggable="false">
     <div class="broken" id="broken" aria-hidden="true">
@@ -308,6 +591,81 @@ body{
   </div>
   <p class="sr-only" id="live" role="status" aria-live="polite"></p>
 </main>
+<button class="btn kb-toggle" id="kbToggle" type="button" title="数字键盘" aria-label="打开数字键盘" aria-expanded="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7.5 9h.01M12 9h.01M16.5 9h.01M7.5 13h.01M12 13h.01M16.5 13h.01M9.5 17h5"/></svg>
+</button>
+</div>
+</section>
+<div class="modal" id="settingsModal" aria-hidden="true">
+  <div class="modal-card" id="settingsCard">
+    <button class="modal-close" id="settingsClose" type="button" aria-label="关闭设置">×</button>
+    <h2>设置</h2>
+    <span class="set-label">画面风格</span>
+    <div class="skin-list">
+      <button class="skin-opt" type="button" data-skin="classic" aria-pressed="true">经典 · 新拟物</button>
+      <button class="skin-opt" type="button" data-skin="aero" aria-pressed="false">Aero · 玻璃</button>
+      <button class="skin-opt" type="button" data-skin="cute" aria-pressed="false">萌趣 · 卡通</button>
+    </div>
+    <div class="set-row">
+      <span>节日主题</span>
+      <button class="toggle" id="festiveToggle" type="button" role="switch" aria-checked="true" aria-label="节日主题开关"><i></i></button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modeModal" aria-hidden="true">
+  <div class="modal-card" id="modeCard">
+    <button class="modal-close" id="modeClose" type="button" aria-label="关闭模式选择">×</button>
+    <h2>游戏模式</h2>
+    <div class="mode-list">
+      <button class="mode-opt" type="button" data-mode="endless" aria-pressed="true">
+        <b>无尽模式</b><span>不限时间 · 答错不扣命</span>
+      </button>
+      <button class="mode-opt" type="button" data-mode="challenge" aria-pressed="false">
+        <b>挑战模式</b><span>限时 + 生命 · 可选三种难度</span>
+      </button>
+      <button class="mode-opt" type="button" data-mode="extreme" aria-pressed="false">
+        <b>极限模式</b><span>限时 1 分钟 · 只有 1 条命</span>
+      </button>
+    </div>
+    <div class="diff-row hidden" id="diffRow">
+      <span class="set-label">难度</span>
+      <div class="diff-list">
+        <button class="diff-opt" type="button" data-diff="easy" aria-pressed="false">简单</button>
+        <button class="diff-opt" type="button" data-diff="normal" aria-pressed="true">普通</button>
+        <button class="diff-opt" type="button" data-diff="hard" aria-pressed="false">困难</button>
+      </div>
+      <div class="diff-info" id="diffInfo">普通：60 秒 · 3 条命</div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="overModal" aria-hidden="true">
+  <div class="modal-card over-card" id="overCard">
+    <h2 id="overTitle">游戏结束</h2>
+    <div class="over-score"><b id="overScore">0</b><span>题</span></div>
+    <div class="over-best"><span id="overBest">最高成绩：0 题</span><span class="new-record hidden" id="newRecord">新纪录！</span></div>
+    <div class="over-actions">
+      <button class="over-btn primary" id="againBtn" type="button">再来一局</button>
+      <button class="over-btn" id="homeBtn" type="button">返回主界面</button>
+    </div>
+  </div>
+</div>
+<div class="keypad" id="keypad" aria-hidden="true">
+  <div class="kp-display"><span class="kp-num" id="kpNum"></span><span class="kp-name" id="kpName"></span></div>
+  <div class="kp-grid">
+    <button class="kkey" type="button" data-k="1">1</button>
+    <button class="kkey" type="button" data-k="2">2</button>
+    <button class="kkey" type="button" data-k="3">3</button>
+    <button class="kkey" type="button" data-k="4">4</button>
+    <button class="kkey" type="button" data-k="5">5</button>
+    <button class="kkey" type="button" data-k="6">6</button>
+    <button class="kkey" type="button" data-k="7">7</button>
+    <button class="kkey" type="button" data-k="8">8</button>
+    <button class="kkey" type="button" data-k="9">9</button>
+    <button class="kkey fn" type="button" data-k="back" aria-label="退格">⌫</button>
+    <button class="kkey" type="button" data-k="0">0</button>
+    <button class="kkey ok" type="button" data-k="ok" aria-label="确定"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></svg></button>
+  </div>
+</div>
 <div class="jumpscare" id="jumpscare" aria-hidden="true"><img id="jumpImg" alt=""></div>
 <script>
 (function () {
@@ -315,7 +673,7 @@ body{
   var DATA = [{"u":"https://chn.picui.cn/21464/2026/12/15/6b20165fc6b6d.webp","a":52,"f":"img_66b5021ce027.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20166c5009e.webp","a":52,"f":"img_9e871ed980cb.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20167b9386f.webp","a":52,"f":"img_635a3ade60dc.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201686ed06c.webp","a":23,"f":"img_0fba62585c69.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016916039c.webp","a":21,"f":"img_e0f618e029b3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20169e25f37.webp","a":2,"f":"img_3b3df4ca86a7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016a732283.webp","a":35,"f":"img_ba8371f4232e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016e5564eb.webp","a":33,"f":"img_a4a65f3af491.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016f1570ad.webp","a":51,"f":"img_b43c3b54c7de.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016fc79154.webp","a":13,"f":"img_5395eaa3c20e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017064df78.webp","a":13,"f":"img_980d00920930.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20173453c01.webp","a":44,"f":"img_14de35824c89.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20173e09fac.webp","a":49,"f":"img_6002450abdd1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201763374ec.webp","a":29,"f":"img_fdac6fa2ee5a.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20177c1a969.webp","a":21,"f":"img_30ba7eb51f89.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201786904a6.webp","a":33,"f":"img_38bd514f0113.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20178ee08b7.webp","a":3,"f":"img_d3b3e9c8f338.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017966f0af.webp","a":3,"f":"img_4b20f9e9864e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017a6429bb.webp","a":18,"f":"img_665faac92988.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017b2a8af6.webp","a":10,"f":"img_991af869dfbf.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017c66a922.webp","a":10,"f":"img_fead6767dad1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201816bf52b.webp","a":22,"f":"img_f7b743ad378c.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018223f863.webp","a":8,"f":"img_586d0b598c76.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018337092e.webp","a":20,"f":"img_ab19d85e10fa.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20184bc7647.webp","a":29,"f":"img_714689079bd3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201855d2529.webp","a":35,"f":"img_023d0c7dd22c.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018a07fcb4.webp","a":35,"f":"img_10a825d2d7a2.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8b56bf2a.webp","a":35,"f":"img_14ef92358ad6.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8bc6ab01.webp","a":35,"f":"img_887ab45b3275.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8c245293.webp","a":35,"f":"img_66d43c5f38d4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8cf4be13.webp","a":26,"f":"img_7eefdde724e7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8d922bc0.webp","a":26,"f":"img_ae711242dd43.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8df82878.webp","a":26,"f":"img_f0681468f8e7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8e98200a.webp","a":26,"f":"img_44ecadd7e3bd.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8f0200f8.webp","a":26,"f":"img_10754d10f88b.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8f6f0b87.webp","a":26,"f":"img_e3400a70f674.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8ff11ad5.webp","a":26,"f":"img_28d60c350ba4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c90d6628a.webp","a":22,"f":"img_e9fcb80d661f.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c914d90b8.webp","a":22,"f":"img_49a3c7c9e9c3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c91c74152.webp","a":8,"f":"img_65c8ee108b00.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c92368ed7.webp","a":20,"f":"img_193db74991f4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c939ca62d.webp","a":21,"f":"img_04cc443e0c80.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c94133169.webp","a":21,"f":"img_2a71c4e53beb.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c948ef37f.webp","a":18,"f":"img_3fb420d5981e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c951a8a5c.webp","a":18,"f":"img_599e921be0e6.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c957de007.webp","a":18,"f":"img_06a54edbab85.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c96213a25.webp","a":52,"f":"img_8795b7db49e1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c974bfb66.webp","a":21,"f":"img_36d8f64b4de5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c97b9e7af.webp","a":44,"f":"img_fac5265beb12.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c983887de.webp","a":29,"f":"img_594e6c6497c8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c989cc849.webp","a":10,"f":"img_2f46df4ad524.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9ef9e417.webp","a":3,"f":"img_e8d3275bfae3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9f78e1cf.webp","a":51,"f":"img_bc215346acc5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca0062a9c.webp","a":51,"f":"img_06c64d893fa7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca0753c13.webp","a":51,"f":"img_52462e69cf04.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca1df3d52.webp","a":35,"f":"img_6dd25ba35b17.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca2536df4.webp","a":26,"f":"img_ac7cd66444f8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3b44a178.webp","a":4,"f":"img_6b334b98ee47.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3d352f59.webp","a":4,"f":"img_1a32cd535a1d.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3c1e43f1.webp","a":2,"f":"img_98d288907655.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3e6781ea.webp","a":52,"f":"img_99ec82cf4056.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3ecd177d.webp","a":52,"f":"img_881960e3b65f.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017704ef2d.webp","a":55,"f":"img_115a1d7a9821.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20174f44198.webp","a":56,"f":"img_81758c66ee10.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9b7aa5d8.webp","a":56,"f":"img_1dd5fe0b9fe8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20cc3b0dd77.jpg","a":56,"f":"img_464cf3361f4d.jpg"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20175a0881d.webp","a":57,"f":"img_e00c5591aac5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9bed9ff2.webp","a":57,"f":"img_42d26c7d7817.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9c6ccaf1.webp","a":57,"f":"img_a2bff96ae343.webp"}];
   var TOTAL = 69;
   var NAMES = {"1":"曾译慧","2":"陈方晔","3":"陈建文","4":"陈培煌","5":"陈希","6":"陈子晴","7":"陈梓希","8":"崔宇文","9":"冯逸宁","10":"贺智渊","11":"洪钰瑄","12":"胡凯伦","13":"黄德钦","14":"黄钧浩","15":"黄翊轩","16":"黄羽熙","17":"黄钰涵","18":"黄子瞻","19":"黄梓恒","20":"霍辰宇","21":"江晨逸","22":"江昊烨","23":"康子腾","24":"李林芯","25":"李雨馨","26":"李子栋","27":"利思槿","28":"廖言橙","29":"龙子翔","30":"鲁欣怡","31":"骆颢天","32":"骆姝澄","33":"莫凡","34":"容鹏钦","35":"舒浩洋","36":"孙旅佳","37":"谭欣妍","38":"王皓正","39":"王焱熙","40":"王怡辰","41":"魏欣怡","42":"吴卓恩","43":"肖嘉萱","44":"肖萝倚","45":"徐敬媛","46":"杨潇涵","47":"杨易程","48":"姚瑶","49":"袁靖翔","50":"袁越","51":"张攸扬","52":"赵乘羽","53":"赵文煊","54":"钟承泰","55":"欧春燕","56":"张春灿","57":"余燕雪"};
-  var JUMPSCARES = ["jump/jump1.webp","jump/jump2.webp","jump/jump3.webp","jump/jump4.webp","jump/jump5.webp"];
+  var JUMPSCARES = ["https://chn.picui.cn/21464/2026/12/15/6b2120140b6d8.webp","https://chn.picui.cn/21464/2026/12/15/6b21201ae2170.webp","https://chn.picui.cn/21464/2026/12/15/6b212021c8088.webp","https://chn.picui.cn/21464/2026/12/15/6b2120284e42d.webp","https://chn.picui.cn/21464/2026/12/15/6b2120303e110.webp"];
   var card = document.getElementById('card');
   var photo = document.getElementById('photo');
   var broken = document.getElementById('broken');
@@ -330,7 +688,44 @@ body{
   var answer = document.getElementById('answer');
   var checkBtn = document.getElementById('check');
   var resetBtn = document.getElementById('reset');
+  var kbToggle = document.getElementById('kbToggle');
+  var keypad = document.getElementById('keypad');
+  var kpNum = document.getElementById('kpNum');
+  var kpName = document.getElementById('kpName');
   var live = document.getElementById('live');
+  var menu = document.getElementById('menu');
+  var game = document.getElementById('game');
+  var exitBtn = document.getElementById('exitBtn');
+  var startBtn = document.getElementById('startBtn');
+  var settingsBtn = document.getElementById('settingsBtn');
+  var settingsModal = document.getElementById('settingsModal');
+  var settingsCard = document.getElementById('settingsCard');
+  var settingsClose = document.getElementById('settingsClose');
+  var festiveToggle = document.getElementById('festiveToggle');
+  var skinOpts = Array.prototype.slice.call(document.querySelectorAll('.skin-opt'));
+  var hud = document.getElementById('hud');
+  var hudTime = document.getElementById('hudTime');
+  var hudTimeBox = document.getElementById('hudTimeBox');
+  var hudScore = document.getElementById('hudScore');
+  var hudLife = document.getElementById('hudLife');
+  var modeBtn = document.getElementById('modeBtn');
+  var modeNameEl = document.getElementById('modeName');
+  var modeDiffEl = document.getElementById('modeDiff');
+  var modeBestEl = document.getElementById('modeBest');
+  var modeModal = document.getElementById('modeModal');
+  var modeCard = document.getElementById('modeCard');
+  var modeClose = document.getElementById('modeClose');
+  var modeOpts = Array.prototype.slice.call(document.querySelectorAll('.mode-opt'));
+  var diffRow = document.getElementById('diffRow');
+  var diffInfo = document.getElementById('diffInfo');
+  var diffOpts = Array.prototype.slice.call(document.querySelectorAll('.diff-opt'));
+  var overModal = document.getElementById('overModal');
+  var overTitle = document.getElementById('overTitle');
+  var overScore = document.getElementById('overScore');
+  var overBest = document.getElementById('overBest');
+  var newRecord = document.getElementById('newRecord');
+  var againBtn = document.getElementById('againBtn');
+  var homeBtn = document.getElementById('homeBtn');
 
   var ICON_OK = '<path d="M14 31l10 10 22-23"/>';
   var ICON_NO = '<path d="M19 19l22 22M41 19L19 41"/>';
@@ -362,6 +757,88 @@ body{
   var deck = [], lastIndex = -1, lastWrong = -1, current = -1, upcoming = -1, solved = false;
   var badgeTimer = null, fxTimer = null, switchTimer = null, loadingTimer = null, fallbackUsed = false;
   var resolved = {}, preloads = {}, loadToken = 0;
+
+  // —— 游戏模式 / 成绩 / 计时 ——
+  var MODE_CFG = {
+    endless: { name: '无尽模式' },
+    challenge: {
+      name: '挑战模式', bonus: 3,
+      diffs: {
+        easy: { label: '简单', time: 90, lives: 5 },
+        normal: { label: '普通', time: 60, lives: 3 },
+        hard: { label: '困难', time: 45, lives: 2 }
+      }
+    },
+    extreme: { name: '极限模式', time: 60, lives: 1, bonus: 0 }
+  };
+  var mode = 'endless', diff = 'normal';
+  var gameActive = false, over = false;
+  var score = 0, streak = 0, lives = 0, recordBroken = false;
+  var endAt = 0, tickTimer = null;
+  function loadBest() {
+    var d = { endless: 0, challenge: { easy: 0, normal: 0, hard: 0 }, extreme: 0 };
+    try {
+      var raw = JSON.parse(localStorage.getItem('guess_best') || '{}');
+      if (raw && typeof raw === 'object') {
+        d.endless = Number(raw.endless) || 0;
+        d.extreme = Number(raw.extreme) || 0;
+        if (raw.challenge && typeof raw.challenge === 'object') {
+          d.challenge.easy = Number(raw.challenge.easy) || 0;
+          d.challenge.normal = Number(raw.challenge.normal) || 0;
+          d.challenge.hard = Number(raw.challenge.hard) || 0;
+        }
+      }
+    } catch (e) {}
+    return d;
+  }
+  var best = loadBest();
+  function saveBest() { try { localStorage.setItem('guess_best', JSON.stringify(best)); } catch (e) {} }
+  function getBest(m) {
+    if (m === 'endless') return best.endless;
+    if (m === 'extreme') return best.extreme;
+    return best.challenge[diff] || 0;
+  }
+  function setBest(m, v) {
+    if (m === 'endless') {
+      if (v > best.endless) { best.endless = v; saveBest(); return true; }
+      return false;
+    }
+    if (m === 'extreme') {
+      if (v > best.extreme) { best.extreme = v; saveBest(); return true; }
+      return false;
+    }
+    if (v > (best.challenge[diff] || 0)) { best.challenge[diff] = v; saveBest(); return true; }
+    return false;
+  }
+  function updateHud() {
+    hudTime.textContent = String(Math.max(0, Math.ceil((endAt - Date.now()) / 1000)));
+    hudScore.textContent = String(score);
+    hudLife.textContent = String(Math.max(0, lives));
+  }
+  function tick() {
+    if (!gameActive || !endAt) return;
+    var remain = endAt - Date.now();
+    hudTime.textContent = String(Math.max(0, Math.ceil(remain / 1000)));
+    if (remain <= 10000) hudTimeBox.classList.add('warn'); else hudTimeBox.classList.remove('warn');
+    if (remain <= 0) endGame('time');
+  }
+  function startTimer(seconds) {
+    stopTimer();
+    endAt = Date.now() + seconds * 1000;
+    hudTimeBox.classList.remove('warn');
+    tickTimer = setInterval(tick, 200);
+    tick();
+  }
+  function stopTimer() {
+    clearInterval(tickTimer); tickTimer = null; endAt = 0;
+    hudTimeBox.classList.remove('warn');
+  }
+  function addTime(sec) {
+    if (!endAt) return;
+    endAt += sec * 1000;
+    hudTimeBox.classList.remove('warn');
+    tick();
+  }
 
   function shuffled() {
     var d = DATA.map(function (_, i) { return i; });
@@ -504,6 +981,8 @@ body{
     var nextToPreload = upcoming;
     solved = false;
     answer.value = '';
+    kpNum.textContent = '';
+    kpName.textContent = '';
     answer.classList.remove('ok', 'no', 'shake');
     setPhoto(current);
     setTimeout(function () { preload(nextToPreload); }, 0);
@@ -513,7 +992,7 @@ body{
   }
   function check() {
     press(checkBtn);
-    if (!DATA.length || solved) return;
+    if (!DATA.length || solved || over) return;
     var raw = answer.value.trim();
     if (!raw) {
       shake();
@@ -528,26 +1007,51 @@ body{
     }
     if (Number(raw) === Number(DATA[current].a)) {
       solved = true;
+      score++;
+      streak++;
+      hudScore.textContent = String(score);
+      if (mode === 'endless') {
+        setBest('endless', streak);
+      } else {
+        if (setBest(mode, score)) recordBroken = true;
+        if (mode === 'challenge') addTime(MODE_CFG.challenge.bonus);
+      }
       feedback(true, RIGHT_MSG);
       clearTimeout(switchTimer);
       switchTimer = setTimeout(showNext, AUTO_NEXT_MS);
-    } else {
+    } else if (mode === 'endless') {
+      streak = 0;
       feedback(false, randomWrong());
       shake();
       answer.select();
+    } else {
+      // 挑战/极限模式：答错扣一条命
+      lives--;
+      hudLife.textContent = String(Math.max(0, lives));
+      feedback(false, randomWrong());
+      shake();
+      answer.select();
+      if (lives <= 0) {
+        clearTimeout(switchTimer);
+        switchTimer = setTimeout(function () { endGame('life'); }, 480);
+      }
     }
   }
   checkBtn.addEventListener('click', check);
-  resetBtn.addEventListener('click', function () { press(resetBtn); showNext(); });
+  resetBtn.addEventListener('click', function () {
+    press(resetBtn);
+    if (over) return;
+    if (mode === 'endless') streak = 0;
+    showNext();
+  });
   answer.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); check(); }
   });
-  answer.addEventListener('input', function () {
-    if (solved) return;
-    clearBadge();
-    clearFx();
-    answer.classList.remove('ok', 'no');
+  function syncInputDisplay() {
     var raw = answer.value.trim();
+    kpNum.textContent = raw;
+    kpName.textContent = raw ? nameOf(raw) : '';
+    if (solved) return;
     if (raw) {
       toastWho.textContent = nameOf(raw);
       toastText.textContent = '';
@@ -555,8 +1059,242 @@ body{
     } else {
       clearToast();
     }
+  }
+  answer.addEventListener('input', function () {
+    if (solved || over) return;
+    clearBadge();
+    clearFx();
+    answer.classList.remove('ok', 'no');
+    syncInputDisplay();
+  });
+  // 触摸设备：删除输入框，把键盘按钮移到输入框原位（重置与检查之间）；电脑端保持不变
+  var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) ||
+    !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  if (isTouch) {
+    document.body.classList.add('touch');
+    // 键盘按钮移到原输入框位置：reset 之后、check 之前
+    var controls = answer.parentNode;
+    controls.insertBefore(kbToggle, checkBtn);
+  }
+  // —— 数字键盘 ——
+  function openKb() {
+    keypad.classList.add('show');
+    keypad.setAttribute('aria-hidden', 'false');
+    kbToggle.classList.add('active');
+    kbToggle.setAttribute('aria-expanded', 'true');
+    syncInputDisplay();
+  }
+  function closeKb() {
+    keypad.classList.remove('show');
+    keypad.setAttribute('aria-hidden', 'true');
+    kbToggle.classList.remove('active');
+    kbToggle.setAttribute('aria-expanded', 'false');
+  }
+  kbToggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    press(kbToggle);
+    if (keypad.classList.contains('show')) closeKb(); else openKb();
+  });
+  keypad.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { if (keypad.classList.contains('show')) closeKb(); });
+  Array.prototype.forEach.call(keypad.querySelectorAll('.kkey'), function (key) {
+    key.addEventListener('click', function () {
+      var k = key.getAttribute('data-k');
+      key.classList.add('is-pressed');
+      setTimeout(function () { key.classList.remove('is-pressed'); }, 60);
+      if (solved || over) return;
+      var v = answer.value;
+      if (k === 'back') {
+        v = v.slice(0, -1);
+      } else if (k === 'ok') {
+        check();
+        closeKb();
+        return;
+      } else {
+        if (v.length >= 4) return;
+        v += k;
+      }
+      answer.value = v;
+      clearBadge();
+      clearFx();
+      answer.classList.remove('ok', 'no');
+      syncInputDisplay();
+    });
   });
   live.textContent = '共 ' + TOTAL + ' 张图片';
+
+  // —— 画面风格 / 节日主题（localStorage 持久化）——
+  function applySkin(s) {
+    if (['classic', 'aero', 'cute'].indexOf(s) < 0) s = 'classic';
+    document.body.setAttribute('data-skin', s);
+    skinOpts.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-skin') === s)); });
+    try { localStorage.setItem('guess_skin', s); } catch (e) {}
+  }
+  function applyFestive(on) {
+    document.body.setAttribute('data-festive', on ? 'on' : 'off');
+    festiveToggle.setAttribute('aria-checked', String(!!on));
+    try { localStorage.setItem('guess_festive', on ? 'on' : 'off'); } catch (e) {}
+  }
+  applySkin(document.body.getAttribute('data-skin') || 'classic');
+  applyFestive(document.body.getAttribute('data-festive') !== 'off');
+  skinOpts.forEach(function (o) {
+    o.addEventListener('click', function () { applySkin(o.getAttribute('data-skin')); press(o); });
+  });
+  festiveToggle.addEventListener('click', function () {
+    applyFestive(festiveToggle.getAttribute('aria-checked') !== 'true');
+  });
+
+  // —— 设置面板 ——
+  function openSettings() { settingsModal.classList.add('show'); settingsModal.setAttribute('aria-hidden', 'false'); }
+  function closeSettings() { settingsModal.classList.remove('show'); settingsModal.setAttribute('aria-hidden', 'true'); }
+  settingsBtn.addEventListener('click', function (e) { e.stopPropagation(); press(settingsBtn); openSettings(); });
+  settingsClose.addEventListener('click', function (e) { e.stopPropagation(); closeSettings(); });
+  settingsCard.addEventListener('click', function (e) { e.stopPropagation(); });
+  settingsModal.addEventListener('click', function () { closeSettings(); });
+
+  // —— 游戏模式选择 / 最高成绩展示 ——
+  function renderModeBox() {
+    modeNameEl.textContent = MODE_CFG[mode].name;
+    modeDiffEl.textContent = mode === 'challenge' ? '· ' + MODE_CFG.challenge.diffs[diff].label : '';
+    var b = getBest(mode);
+    if (mode === 'endless') {
+      modeBestEl.textContent = b > 0 ? ('连对 ' + b) : '暂无';
+    } else {
+      modeBestEl.textContent = b > 0 ? (b + ' 题') : '暂无';
+    }
+  }
+  function syncDiffUi() {
+    diffOpts.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-diff') === diff)); });
+    var c = MODE_CFG.challenge.diffs[diff];
+    diffInfo.textContent = c.label + '：' + c.time + ' 秒 · ' + c.lives + ' 条命';
+  }
+  function applyMode(m, d) {
+    if (!MODE_CFG[m]) m = 'endless';
+    mode = m;
+    if (d && MODE_CFG.challenge.diffs[d]) diff = d;
+    modeOpts.forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === mode)); });
+    if (mode === 'challenge') { diffRow.classList.remove('hidden'); syncDiffUi(); }
+    else { diffRow.classList.add('hidden'); }
+    renderModeBox();
+    try { localStorage.setItem('guess_mode', JSON.stringify({ mode: mode, diff: diff })); } catch (e) {}
+  }
+  function openMode() { modeModal.classList.add('show'); modeModal.setAttribute('aria-hidden', 'false'); }
+  function closeMode() { modeModal.classList.remove('show'); modeModal.setAttribute('aria-hidden', 'true'); }
+  modeBtn.addEventListener('click', function (e) { e.stopPropagation(); press(modeBtn); openMode(); });
+  modeClose.addEventListener('click', function (e) { e.stopPropagation(); closeMode(); });
+  modeCard.addEventListener('click', function (e) { e.stopPropagation(); });
+  modeModal.addEventListener('click', function () { closeMode(); });
+  modeOpts.forEach(function (o) {
+    o.addEventListener('click', function () { press(o); applyMode(o.getAttribute('data-mode')); });
+  });
+  diffOpts.forEach(function (o) {
+    o.addEventListener('click', function () { press(o); applyMode('challenge', o.getAttribute('data-diff')); });
+  });
+  try {
+    var savedMode = JSON.parse(localStorage.getItem('guess_mode') || '{}');
+    if (savedMode && MODE_CFG[savedMode.mode]) {
+      mode = savedMode.mode;
+      if (savedMode.diff && MODE_CFG.challenge.diffs[savedMode.diff]) diff = savedMode.diff;
+    }
+  } catch (e) {}
+  applyMode(mode, diff);
+
+  // —— 主界面 / 游戏界面切换 ——
+  var startDelayTimer = null;
+  function startGame() {
+    clearJump(); closeKb(); clearBadge(); clearFx(); clearToast();
+    stopTimer();
+    over = false; gameActive = true;
+    score = 0; streak = 0; recordBroken = false; solved = false;
+    hudScore.textContent = '0';
+    var cfg = MODE_CFG[mode];
+    if (mode === 'challenge') {
+      var d = cfg.diffs[diff];
+      lives = d.lives;
+      hud.classList.add('show');
+      hudLife.textContent = String(lives);
+      startTimer(d.time);
+    } else if (mode === 'extreme') {
+      lives = cfg.lives;
+      hud.classList.add('show');
+      hudLife.textContent = String(lives);
+      startTimer(cfg.time);
+    } else {
+      lives = Infinity;
+      hud.classList.remove('show');
+      hudLife.textContent = '0';
+    }
+    menu.classList.add('hidden');
+    game.classList.remove('hidden');
+    showNext();
+  }
+  function endGame(reason) {
+    if (!gameActive) return;
+    gameActive = false; over = true;
+    stopTimer();
+    clearTimeout(switchTimer);
+    clearTimeout(loadingTimer);
+    clearJump();
+    closeKb();
+    // 清掉背景里残留的输入与红框状态
+    answer.value = '';
+    answer.classList.remove('ok', 'no', 'shake');
+    answer.blur();
+    overTitle.textContent = reason === 'time' ? '时间到！' : (mode === 'extreme' ? '答错了！' : '生命耗尽');
+    overScore.textContent = String(score);
+    overBest.textContent = '最高成绩：' + getBest(mode) + ' 题';
+    if (recordBroken) newRecord.classList.remove('hidden'); else newRecord.classList.add('hidden');
+    overModal.classList.add('show');
+    overModal.setAttribute('aria-hidden', 'false');
+  }
+  function exitGame() {
+    // 退出前清理所有进行中的状态，避免隐藏界面后仍触发换题/跳脸/加载/倒计时
+    gameActive = false; over = false;
+    stopTimer();
+    closeKb();
+    clearTimeout(switchTimer);
+    clearTimeout(loadingTimer);
+    clearJump();
+    clearBadge();
+    clearFx();
+    clearToast();
+    hud.classList.remove('show');
+    overModal.classList.remove('show');
+    overModal.setAttribute('aria-hidden', 'true');
+    answer.value = '';
+    answer.classList.remove('ok', 'no', 'shake');
+    syncInputDisplay();
+    game.classList.add('hidden');
+    menu.classList.remove('hidden');
+    renderModeBox();
+  }
+  startBtn.addEventListener('click', function () {
+    if (startDelayTimer) return;
+    startBtn.classList.add('is-pressed');
+    press(startBtn);
+    // 给整块按钮按下留出可见的按压反馈再进入游戏
+    startDelayTimer = setTimeout(function () {
+      startDelayTimer = null;
+      startBtn.classList.remove('is-pressed');
+      startGame();
+    }, 160);
+  });
+  exitBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    press(exitBtn);
+    exitGame();
+  });
+  againBtn.addEventListener('click', function () {
+    press(againBtn);
+    overModal.classList.remove('show');
+    overModal.setAttribute('aria-hidden', 'true');
+    startGame();
+  });
+  homeBtn.addEventListener('click', function () {
+    press(homeBtn);
+    exitGame();
+  });
+
   showNext();
 })();
 </script>
