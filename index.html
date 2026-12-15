@@ -22,16 +22,19 @@
   --in-deep:inset 10px 10px 20px var(--dark), inset -10px -10px 20px var(--light);
   --ok:#2e9e6b;--no:#d45450;
   --ok-soft:rgba(46,158,107,.36);--no-soft:rgba(212,84,80,.36);
+  --xmas-red:#c9524e;--xmas-red-soft:rgba(201,82,78,.35);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#2c313c;--light:#3b4250;--dark:#1e222b;--ink:#c3cad8;--ink-soft:#818b9e;
     --ok:#6bdaa4;--no:#ff8f89;--ok-soft:rgba(107,218,164,.30);--no-soft:rgba(255,143,137,.30);
+    --xmas-red:#e9807a;--xmas-red-soft:rgba(233,128,122,.32);
   }
 }
 :root[data-theme="dark"]{
   --bg:#2c313c;--light:#3b4250;--dark:#1e222b;--ink:#c3cad8;--ink-soft:#818b9e;
   --ok:#6bdaa4;--no:#ff8f89;--ok-soft:rgba(107,218,164,.30);--no-soft:rgba(255,143,137,.30);
+  --xmas-red:#e9807a;--xmas-red-soft:rgba(233,128,122,.32);
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -42,6 +45,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 .card{
+  position:relative;z-index:1;
   width:min(100%,440px);padding:26px;border-radius:36px;background:var(--bg);
   box-shadow:var(--out-lg);
   display:flex;flex-direction:column;align-items:center;gap:26px;
@@ -139,8 +143,8 @@ body{
   60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
 }
 .toast{
-  width:100%;height:46px;flex:0 0 auto;border-radius:23px;background:var(--bg);
-  box-shadow:var(--in);display:flex;align-items:center;justify-content:center;
+  width:100%;height:52px;flex:0 0 auto;border-radius:26px;background:var(--bg);
+  box-shadow:var(--in);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   padding:0 16px;color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.3px;
   transition:box-shadow .25s ease, transform .25s ease, color .25s ease;
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
@@ -148,12 +152,71 @@ body{
 .toast span{display:block;opacity:0;transform:translateY(6px);transition:opacity .25s ease, transform .25s ease}
 .toast.show{box-shadow:var(--out), 0 0 24px var(--tint);transform:translateY(-2px)}
 .toast.show span{opacity:1;transform:translateY(0)}
-.toast.ok{color:var(--ok);--tint:var(--ok-soft);font-size:22px;font-weight:700;letter-spacing:2px}
+.toast.ok{color:var(--ok);--tint:var(--ok-soft)}
 .toast.no{color:var(--no);--tint:var(--no-soft)}
-.toast.ok.show span{animation:textPop .45s cubic-bezier(.2,1.35,.4,1)}
-.toast.no.show span{animation:textShake .45s ease}
+.toast.name{color:var(--ink);--tint:rgba(154,164,184,.32)}
+.toast .who{font-size:15px;font-weight:600;letter-spacing:.5px}
+.toast.name .who{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--ink)}
+.toast .say{font-size:15px;font-weight:700;letter-spacing:1px}
+.toast.ok .say{font-size:22px;letter-spacing:2px}
+.toast.ok.show .say{animation:textPop .45s cubic-bezier(.2,1.35,.4,1)}
+.toast.no.show .say{animation:textShake .45s ease}
 @keyframes textPop{0%{opacity:0;transform:scale(.65)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
 @keyframes textShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* 答错跳脸：全屏图片放大后渐隐 */
+.jumpscare{
+  position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;
+  pointer-events:none;background:rgba(0,0,0,.55);
+}
+.jumpscare.show{display:flex;animation:jsBg 1.5s ease-out forwards}
+.jumpscare img{
+  max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;
+  transform:scale(.35);opacity:0;
+  filter:drop-shadow(0 0 24px rgba(0,0,0,.6));
+}
+.jumpscare.show img{animation:jsZoom 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes jsBg{0%{background:rgba(0,0,0,0)}12%{background:rgba(0,0,0,.62)}100%{background:rgba(0,0,0,0)}}
+@keyframes jsZoom{
+  0%{transform:scale(.35);opacity:0}
+  12%{transform:scale(1.06);opacity:1}
+  55%{transform:scale(1.18);opacity:1}
+  100%{transform:scale(1.45);opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .jumpscare.show img{animation:none;transform:scale(1);opacity:1}
+}
+/* 圣诞装饰：凹凸仍只靠成对阴影；颜色只用在极小的点缀上 */
+.xmas-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.xmas-snow i{
+  position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+  background:var(--bg);box-shadow:1px 1px 3px var(--dark), -1px -1px 3px var(--light);
+  opacity:var(--o,.7);animation:snowFall var(--t) linear var(--d) infinite;
+}
+@keyframes snowFall{
+  0%{transform:translate3d(0,-24px,0)}
+  100%{transform:translate3d(var(--drift,18px),calc(100vh + 40px),0)}
+}
+.xmas-snow .flake{
+  position:absolute;width:150px;height:150px;color:var(--ink-soft);opacity:.13;
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
+.xmas-snow .flake.f1{top:8%;left:6%;transform:rotate(12deg)}
+.xmas-snow .flake.f2{bottom:7%;right:5%;width:112px;height:112px;transform:rotate(-18deg)}
+.xmas-corner{position:absolute;pointer-events:none;color:var(--ink-soft);opacity:.55}
+.xmas-corner svg{width:100%;height:100%;display:block}
+.xmas-corner.tl{width:76px;height:76px;top:-22px;left:-20px;transform:rotate(-10deg)}
+.xmas-corner.br{width:70px;height:70px;bottom:-20px;right:-16px;transform:rotate(168deg)}
+.xmas-star{
+  position:absolute;top:-19px;left:50%;margin-left:-19px;width:38px;height:38px;border-radius:50%;
+  background:var(--bg);display:flex;align-items:center;justify-content:center;pointer-events:none;
+  box-shadow:4px 4px 9px var(--dark), -4px -4px 9px var(--light);
+  animation:starGlow 3.6s ease-in-out infinite;
+}
+.xmas-star svg{width:21px;height:21px;fill:none;stroke:var(--xmas-red);stroke-width:1.8;stroke-linejoin:round}
+@keyframes starGlow{
+  0%,100%{box-shadow:4px 4px 9px var(--dark), -4px -4px 9px var(--light)}
+  50%{box-shadow:4px 4px 9px var(--dark), -4px -4px 9px var(--light), 0 0 13px var(--xmas-red-soft)}
+}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:420px){
   .card{padding:20px;border-radius:30px;gap:22px}
@@ -162,6 +225,10 @@ body{
   .answer{height:58px;flex-basis:160px;font-size:22px}
   .frame{border-radius:22px;padding:14px}
   .toast{font-size:13px;height:42px;padding:0 12px}
+  .xmas-corner.tl{width:58px;height:58px;top:-14px;left:-10px}
+  .xmas-corner.br{width:54px;height:54px;bottom:-12px;right:-8px}
+  .xmas-snow .flake{width:100px;height:100px}
+  .xmas-snow .flake.f2{width:80px;height:80px}
 }
 @media (prefers-reduced-motion: reduce){
   *{transition-duration:.01ms !important;animation-duration:.01ms !important}
@@ -169,19 +236,66 @@ body{
 </style>
 </head>
 <body>
+<div class="xmas-snow" aria-hidden="true">
+  <svg class="flake f1" viewBox="0 0 100 100"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M42 14l8-8 8 8M42 86l8 8 8-8M18 21l-2-11 11 3M82 79l2 11-11-3M18 79l-11-2 3-11M82 21l11 2-3 11"/></svg>
+  <svg class="flake f2" viewBox="0 0 100 100"><path d="M50 6v88M12 28l76 44M12 72l76-44"/><path d="M42 14l8-8 8 8M42 86l8 8 8-8M18 21l-2-11 11 3M82 79l2 11-11-3M18 79l-11-2 3-11M82 21l11 2-3 11"/></svg>
+  <i style="--x:4%;--s:7px;--t:13s;--d:-2s;--drift:24px;--o:.7"></i>
+  <i style="--x:11%;--s:5px;--t:17s;--d:-9s;--drift:-18px;--o:.55"></i>
+  <i style="--x:18%;--s:9px;--t:19s;--d:-5s;--drift:30px;--o:.6"></i>
+  <i style="--x:24%;--s:6px;--t:14s;--d:-12s;--drift:-22px;--o:.7"></i>
+  <i style="--x:31%;--s:5px;--t:21s;--d:-3s;--drift:16px;--o:.5"></i>
+  <i style="--x:38%;--s:8px;--t:16s;--d:-8s;--drift:26px;--o:.65"></i>
+  <i style="--x:45%;--s:5px;--t:18s;--d:-14s;--drift:-14px;--o:.55"></i>
+  <i style="--x:52%;--s:7px;--t:15s;--d:-6s;--drift:20px;--o:.7"></i>
+  <i style="--x:59%;--s:6px;--t:20s;--d:-11s;--drift:-26px;--o:.5"></i>
+  <i style="--x:66%;--s:9px;--t:17s;--d:-1s;--drift:22px;--o:.6"></i>
+  <i style="--x:73%;--s:5px;--t:13s;--d:-10s;--drift:-20px;--o:.7"></i>
+  <i style="--x:80%;--s:7px;--t:19s;--d:-4s;--drift:28px;--o:.55"></i>
+  <i style="--x:87%;--s:6px;--t:15s;--d:-13s;--drift:-16px;--o:.65"></i>
+  <i style="--x:93%;--s:8px;--t:18s;--d:-7s;--drift:18px;--o:.6"></i>
+  <i style="--x:97%;--s:5px;--t:22s;--d:-15s;--drift:-24px;--o:.5"></i>
+  <i style="--x:35%;--s:6px;--t:23s;--d:-17s;--drift:14px;--o:.5"></i>
+</div>
 <main class="card" id="card">
+  <div class="xmas-star" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></div>
+  <div class="xmas-corner tl" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 86C38 70 58 48 80 18"/>
+        <path d="M36 66C24 63 20 49 29 41C39 37 49 45 47 55C45 63 40 67 36 66Z"/>
+        <path d="M56 46C44 43 40 29 50 21C60 17 70 25 68 35C66 43 60 47 56 46Z"/>
+        <path d="M70 30C82 29 88 19 84 11C76 7 68 13 68 21C68 26 69 29 70 30Z"/>
+      </g>
+      <circle cx="24" cy="84" r="5" fill="var(--xmas-red)" opacity=".85"/>
+      <circle cx="35" cy="89" r="4.4" fill="var(--xmas-red)" opacity=".85"/>
+      <circle cx="19" cy="94" r="4" fill="var(--xmas-red)" opacity=".85"/>
+    </svg>
+  </div>
+  <div class="xmas-corner br" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 86C38 70 58 48 80 18"/>
+        <path d="M36 66C24 63 20 49 29 41C39 37 49 45 47 55C45 63 40 67 36 66Z"/>
+        <path d="M56 46C44 43 40 29 50 21C60 17 70 25 68 35C66 43 60 47 56 46Z"/>
+        <path d="M70 30C82 29 88 19 84 11C76 7 68 13 68 21C68 26 69 29 70 30Z"/>
+      </g>
+      <circle cx="24" cy="84" r="5" fill="var(--xmas-red)" opacity=".85"/>
+      <circle cx="35" cy="89" r="4.4" fill="var(--xmas-red)" opacity=".85"/>
+      <circle cx="19" cy="94" r="4" fill="var(--xmas-red)" opacity=".85"/>
+    </svg>
+  </div>
   <div class="frame" id="frame">
     <img id="photo" alt="" draggable="false">
     <div class="broken" id="broken" aria-hidden="true">
       <svg viewBox="0 0 60 60"><rect x="8" y="12" width="44" height="36" rx="7"/><path d="M13 41l12-13 8 9 6-6 8 8"/><path d="M12 12l36 36"/></svg>
     </div>
     <div class="loading" id="loading" role="status" aria-live="polite">
-      <div class="spinner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 1-9 9"/></svg></div>
+      <div class="spinner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg></div>
       <span>加载中…</span>
     </div>
     <div class="badge" id="badge" aria-hidden="true"><svg viewBox="0 0 60 60" id="badgeIcon"></svg></div>
   </div>
-  <div class="toast" id="toast"><span id="toastText"></span></div>
+  <div class="toast" id="toast"><span class="who" id="toastWho"></span><span class="say" id="toastText"></span></div>
   <div class="controls">
     <button class="btn" id="reset" type="button" title="重置 / 换一张" aria-label="重置，换一张图片">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
@@ -194,11 +308,14 @@ body{
   </div>
   <p class="sr-only" id="live" role="status" aria-live="polite"></p>
 </main>
+<div class="jumpscare" id="jumpscare" aria-hidden="true"><img id="jumpImg" alt=""></div>
 <script>
 (function () {
   'use strict';
-  var DATA = [{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%9B%AA%E4%B8%AD%E5%A4%A7%E6%A5%BC.jpg","a":54,"f":"img_56e84c8097f5.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%B9%BF%E5%9C%BA%E9%93%9C%E5%83%8F.jpg","a":54,"f":"img_28b7d06697c0.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%A0%B4%E5%9C%9F%E5%AB%A9%E8%8A%BD.jpg","a":52,"f":"img_bb428f3c266e.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%8F%A4%E4%BA%BA%E7%94%BB%E5%83%8F.jpg","a":52,"f":"img_59a0205dcd60.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%9F%B3%E7%AE%B1%E7%89%B9%E5%86%99.jpg","a":52,"f":"img_c4ce4e4c06a8.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E6%B2%B3%E7%AB%A5%E5%8A%A8%E6%BC%AB.jpg","a":23,"f":"img_12fade5803b5.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%9C%8D%E9%87%91%E6%97%A7%E7%85%A7.jpg","a":21,"f":"img_ef13910dd19c.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E8%8D%AF%E6%88%BF%E8%B4%A7%E6%9E%B6.jpg","a":2,"f":"img_2f01e9df4fb1.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%99%BD%E8%89%B2%E7%B2%BE%E7%81%B5.jpg","a":35,"f":"img_a5c5457c19ff.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%99%BD%E8%90%9D%E5%8D%9C%E5%A0%86.jpg","a":35,"f":"img_1a6fb612ce99.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%AB%99%E7%AB%8B%E8%80%81%E9%BC%A0.jpg","a":30,"f":"img_a39294c08c55.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E8%9F%91%E8%9E%82%E6%8F%92%E7%94%BB.jpg","a":51,"f":"img_22199af2142b.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E8%9B%8B%E5%A4%B4%E8%A5%BF%E8%A3%85.jpg","a":13,"f":"img_3f1fbd16d13c.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E8%B1%A1%E6%A3%8B%E5%B8%85%E5%AD%97.jpg","a":13,"f":"img_f66410a4f5b7.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%A0%A7%E6%9D%BF%E8%83%A1%E8%90%9D%E5%8D%9C.jpg","a":44,"f":"img_a1c51c81fcbe.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%BC%93%E8%85%AE%E7%94%B7%E5%AD%A9.jpg","a":49,"f":"img_ac7c47a86453.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%BB%84%E8%89%B2%E7%B3%96%E6%9E%9C.jpg","a":4,"f":"img_5737a890db84.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%81%AB%E5%B1%B1%E5%96%B7%E5%8F%91.jpg","a":56,"f":"img_237b7206caf8.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%B1%BC%E6%8E%92%E6%B1%89%E5%A0%A1.jpg","a":57,"f":"img_b0e68fc0a986.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%93%A5%E5%B8%83%E6%9E%97%E8%AE%BE%E5%AE%9A.jpg","a":0,"f":"img_2003013f2c00.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E8%9C%9C%E8%9C%82%E6%88%AA%E5%9B%BE.jpg","a":55,"f":"img_27ec00c5fe4e.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%93%AA%E5%90%92%E5%8A%A8%E7%94%BB.jpg","a":21,"f":"img_bcac9c53f80d.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E7%99%BD%E8%89%B2%E7%AB%8B%E6%96%B9.jpg","a":3,"f":"img_d9355af80384.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%83%8F%E7%B4%A0%E5%8F%B2%E8%92%82%E5%A4%AB.jpg","a":3,"f":"img_c13035ca77af.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E6%98%9F%E5%B7%B4%E5%85%8B%E9%A5%AE.jpg","a":3,"f":"img_cb234aadc87a.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E6%B0%B4%E8%B1%9A%E6%AD%A3%E9%9D%A2.jpg","a":18,"f":"img_03cabee200a6.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%AD%A6%E8%80%85%E8%82%96%E5%83%8F.jpg","a":10,"f":"img_50a0e8950b12.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E6%B8%85%E5%AE%AB%E5%B0%8F%E5%B8%9D.jpg","a":13,"f":"img_c5ed40f52e5f.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%85%B3%E7%BE%BD%E7%94%BB%E5%83%8F.jpg","a":10,"f":"img_6704ce3be280.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%B2%81%E8%BF%85%E7%94%BB%E5%83%8F.jpg","a":30,"f":"img_45cad226da57.jpg"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E9%B2%88%E9%B1%BC%E7%99%BD%E5%BA%95.png","a":58,"f":"img_a622af5c1fa2.png"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E6%B8%85%E4%BB%A3%E5%AE%98%E7%85%A7.png","a":59,"f":"img_6cabe6057e9e.png"},{"u":"https://upload-api.smaiclub.top/91d2b3aa-1da3-48f5-aadb-d1be691b9567/tongxue/%E5%B1%B1%E5%A7%86%E5%A4%A7%E5%8F%94.jpg","a":31,"f":"img_ee11ed1c471e.jpg"}];
-  var TOTAL = 33;
+  var DATA = [{"u":"https://chn.picui.cn/21464/2026/12/15/6b20165fc6b6d.webp","a":52,"f":"img_66b5021ce027.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20166c5009e.webp","a":52,"f":"img_9e871ed980cb.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20167b9386f.webp","a":52,"f":"img_635a3ade60dc.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201686ed06c.webp","a":23,"f":"img_0fba62585c69.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016916039c.webp","a":21,"f":"img_e0f618e029b3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20169e25f37.webp","a":2,"f":"img_3b3df4ca86a7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016a732283.webp","a":35,"f":"img_ba8371f4232e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016e5564eb.webp","a":33,"f":"img_a4a65f3af491.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016f1570ad.webp","a":51,"f":"img_b43c3b54c7de.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2016fc79154.webp","a":13,"f":"img_5395eaa3c20e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017064df78.webp","a":13,"f":"img_980d00920930.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20173453c01.webp","a":44,"f":"img_14de35824c89.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20173e09fac.webp","a":49,"f":"img_6002450abdd1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201763374ec.webp","a":29,"f":"img_fdac6fa2ee5a.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20177c1a969.webp","a":21,"f":"img_30ba7eb51f89.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201786904a6.webp","a":33,"f":"img_38bd514f0113.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20178ee08b7.webp","a":3,"f":"img_d3b3e9c8f338.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017966f0af.webp","a":3,"f":"img_4b20f9e9864e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017a6429bb.webp","a":18,"f":"img_665faac92988.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017b2a8af6.webp","a":10,"f":"img_991af869dfbf.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017c66a922.webp","a":10,"f":"img_fead6767dad1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201816bf52b.webp","a":22,"f":"img_f7b743ad378c.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018223f863.webp","a":8,"f":"img_586d0b598c76.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018337092e.webp","a":20,"f":"img_ab19d85e10fa.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20184bc7647.webp","a":29,"f":"img_714689079bd3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b201855d2529.webp","a":35,"f":"img_023d0c7dd22c.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2018a07fcb4.webp","a":35,"f":"img_10a825d2d7a2.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8b56bf2a.webp","a":35,"f":"img_14ef92358ad6.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8bc6ab01.webp","a":35,"f":"img_887ab45b3275.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8c245293.webp","a":35,"f":"img_66d43c5f38d4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8cf4be13.webp","a":26,"f":"img_7eefdde724e7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8d922bc0.webp","a":26,"f":"img_ae711242dd43.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8df82878.webp","a":26,"f":"img_f0681468f8e7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8e98200a.webp","a":26,"f":"img_44ecadd7e3bd.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8f0200f8.webp","a":26,"f":"img_10754d10f88b.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8f6f0b87.webp","a":26,"f":"img_e3400a70f674.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c8ff11ad5.webp","a":26,"f":"img_28d60c350ba4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c90d6628a.webp","a":22,"f":"img_e9fcb80d661f.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c914d90b8.webp","a":22,"f":"img_49a3c7c9e9c3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c91c74152.webp","a":8,"f":"img_65c8ee108b00.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c92368ed7.webp","a":20,"f":"img_193db74991f4.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c939ca62d.webp","a":21,"f":"img_04cc443e0c80.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c94133169.webp","a":21,"f":"img_2a71c4e53beb.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c948ef37f.webp","a":18,"f":"img_3fb420d5981e.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c951a8a5c.webp","a":18,"f":"img_599e921be0e6.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c957de007.webp","a":18,"f":"img_06a54edbab85.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c96213a25.webp","a":52,"f":"img_8795b7db49e1.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c974bfb66.webp","a":21,"f":"img_36d8f64b4de5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c97b9e7af.webp","a":44,"f":"img_fac5265beb12.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c983887de.webp","a":29,"f":"img_594e6c6497c8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c989cc849.webp","a":10,"f":"img_2f46df4ad524.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9ef9e417.webp","a":3,"f":"img_e8d3275bfae3.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9f78e1cf.webp","a":51,"f":"img_bc215346acc5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca0062a9c.webp","a":51,"f":"img_06c64d893fa7.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca0753c13.webp","a":51,"f":"img_52462e69cf04.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca1df3d52.webp","a":35,"f":"img_6dd25ba35b17.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20ca2536df4.webp","a":26,"f":"img_ac7cd66444f8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3b44a178.webp","a":4,"f":"img_6b334b98ee47.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3d352f59.webp","a":4,"f":"img_1a32cd535a1d.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3c1e43f1.webp","a":2,"f":"img_98d288907655.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3e6781ea.webp","a":52,"f":"img_99ec82cf4056.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20d3ecd177d.webp","a":52,"f":"img_881960e3b65f.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b2017704ef2d.webp","a":55,"f":"img_115a1d7a9821.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20174f44198.webp","a":56,"f":"img_81758c66ee10.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9b7aa5d8.webp","a":56,"f":"img_1dd5fe0b9fe8.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20cc3b0dd77.jpg","a":56,"f":"img_464cf3361f4d.jpg"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20175a0881d.webp","a":57,"f":"img_e00c5591aac5.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9bed9ff2.webp","a":57,"f":"img_42d26c7d7817.webp"},{"u":"https://chn.picui.cn/21464/2026/12/15/6b20c9c6ccaf1.webp","a":57,"f":"img_a2bff96ae343.webp"}];
+  var TOTAL = 69;
+  var NAMES = {"1":"曾译慧","2":"陈方晔","3":"陈建文","4":"陈培煌","5":"陈希","6":"陈子晴","7":"陈梓希","8":"崔宇文","9":"冯逸宁","10":"贺智渊","11":"洪钰瑄","12":"胡凯伦","13":"黄德钦","14":"黄钧浩","15":"黄翊轩","16":"黄羽熙","17":"黄钰涵","18":"黄子瞻","19":"黄梓恒","20":"霍辰宇","21":"江晨逸","22":"江昊烨","23":"康子腾","24":"李林芯","25":"李雨馨","26":"李子栋","27":"利思槿","28":"廖言橙","29":"龙子翔","30":"鲁欣怡","31":"骆颢天","32":"骆姝澄","33":"莫凡","34":"容鹏钦","35":"舒浩洋","36":"孙旅佳","37":"谭欣妍","38":"王皓正","39":"王焱熙","40":"王怡辰","41":"魏欣怡","42":"吴卓恩","43":"肖嘉萱","44":"肖萝倚","45":"徐敬媛","46":"杨潇涵","47":"杨易程","48":"姚瑶","49":"袁靖翔","50":"袁越","51":"张攸扬","52":"赵乘羽","53":"赵文煊","54":"钟承泰","55":"欧春燕","56":"张春灿","57":"余燕雪"};
+  var JUMPSCARES = ["jump/jump1.webp","jump/jump2.webp","jump/jump3.webp","jump/jump4.webp","jump/jump5.webp"];
   var card = document.getElementById('card');
   var photo = document.getElementById('photo');
   var broken = document.getElementById('broken');
@@ -207,6 +324,9 @@ body{
   var badgeIcon = document.getElementById('badgeIcon');
   var toast = document.getElementById('toast');
   var toastText = document.getElementById('toastText');
+  var toastWho = document.getElementById('toastWho');
+  var jumpscare = document.getElementById('jumpscare');
+  var jumpImg = document.getElementById('jumpImg');
   var answer = document.getElementById('answer');
   var checkBtn = document.getElementById('check');
   var resetBtn = document.getElementById('reset');
@@ -217,6 +337,28 @@ body{
   var RIGHT_MSG = '67';
   var WRONG_MSGS = ['老牧师东西', '我真的特别爱你，为什么你会落泪', '再错让讲解石配了你', '欧宝万岁'];
   var AUTO_NEXT_MS = 1700;
+  var JUMP_CHANCE = 0.22;
+  var jumpTimer = null, lastJump = -1;
+  function nameOf(n) {
+    var v = NAMES[String(n)];
+    return v ? v : '滚木';
+  }
+  function clearJump() {
+    clearTimeout(jumpTimer);
+    jumpscare.classList.remove('show');
+  }
+  function maybeJump() {
+    if (!JUMPSCARES.length || Math.random() >= JUMP_CHANCE) return;
+    var i;
+    do { i = Math.floor(Math.random() * JUMPSCARES.length); }
+    while (i === lastJump && JUMPSCARES.length > 1);
+    lastJump = i;
+    clearJump();
+    jumpImg.src = JUMPSCARES[i];
+    void jumpscare.offsetWidth;
+    jumpscare.classList.add('show');
+    jumpTimer = setTimeout(clearJump, 1550);
+  }
   var deck = [], lastIndex = -1, lastWrong = -1, current = -1, upcoming = -1, solved = false;
   var badgeTimer = null, fxTimer = null, switchTimer = null, loadingTimer = null, fallbackUsed = false;
   var resolved = {}, preloads = {}, loadToken = 0;
@@ -260,6 +402,7 @@ body{
   function clearToast() {
     toast.className = 'toast';
     toastText.textContent = '';
+    toastWho.textContent = '';
   }
   function feedback(ok, text) {
     clearBadge();
@@ -271,10 +414,12 @@ body{
 
     clearToast();
     void toast.offsetWidth;
+    toastWho.textContent = '';
     toastText.textContent = text;
     toast.className = 'toast show ' + (ok ? 'ok' : 'no');
 
     runFx(ok);
+    if (!ok) maybeJump();
     answer.classList.remove('ok', 'no');
     void answer.offsetWidth;
     answer.classList.add(ok ? 'ok' : 'no');
@@ -402,6 +547,14 @@ body{
     clearBadge();
     clearFx();
     answer.classList.remove('ok', 'no');
+    var raw = answer.value.trim();
+    if (raw) {
+      toastWho.textContent = nameOf(raw);
+      toastText.textContent = '';
+      toast.className = 'toast show name';
+    } else {
+      clearToast();
+    }
   });
   live.textContent = '共 ' + TOTAL + ' 张图片';
   showNext();
